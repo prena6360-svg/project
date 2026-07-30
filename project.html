@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Language Learning App</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #e6f2ff;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            margin: 30px auto;
+            width: 350px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        input {
+            padding: 8px;
+            margin: 5px;
+            width: 80%;
+        }
+
+        button {
+            padding: 8px 12px;
+            margin: 5px;
+            cursor: pointer;
+            background: #007bff;
+            color: white;
+            border: none;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            margin: 5px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<h1>🌍 Language Learning App</h1>
+
+<div class="container">
+
+    <h2>Add Word</h2>
+    <input type="text" id="word" placeholder="Enter word">
+    <input type="text" id="meaning" placeholder="Enter meaning">
+    <br>
+    <button onclick="addWord()">Add</button>
+
+    <h2>Word List</h2>
+    <ul id="list"></ul>
+
+</div>
+
+<script>
+let words = JSON.parse(localStorage.getItem("words")) || [
+    { word: "Hello", meaning: "Namaste" },
+    { word: "Bye", meaning: "Alvida" }
+];
+
+// Save words
+function saveWords() {
+    localStorage.setItem("words", JSON.stringify(words));
+}
+
+// Load words
+function loadWords() {
+    const list = document.getElementById("list");
+    list.innerHTML = "";
+
+    words.forEach((w, index) => {
+        let li = document.createElement("li");
+        li.textContent = w.word + " - " + w.meaning + " ";
+
+        let delBtn = document.createElement("button");
+        delBtn.textContent = "Delete";
+        delBtn.onclick = () => deleteWord(index);
+
+        li.appendChild(delBtn);
+        list.appendChild(li);
+    });
+}
+
+// Add word
+function addWord() {
+    let word = document.getElementById("word").value.trim();
+    let meaning = document.getElementById("meaning").value.trim();
+
+    if (!word || !meaning) {
+        alert("Please enter both fields");
+        return;
+    }
+
+    words.push({ word, meaning });
+    saveWords();
+    loadWords();
+
+    document.getElementById("word").value = "";
+    document.getElementById("meaning").value = "";
+}
+
+// Delete word
+function deleteWord(index) {
+    words.splice(index, 1);
+    saveWords();
+    loadWords();
+}
+
+// Load on start
+loadWords();
+</script>
+
+</body>
+</html>
